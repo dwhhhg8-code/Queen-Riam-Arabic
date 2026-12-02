@@ -6,7 +6,7 @@ const axios = require('axios');
 const { getLang } = require('../lib/lang');
 
 // API Configuration
-const FIREBASE_API_KEY = "AIzaSyB3-71wG0fIt0shj0ee4fvx1shcjJHGrrQ";
+const FIREBASE_API_KEY = process.env.FIREBASE_API_KEY || '';
 const PACKAGE_NAME = "ai.generated.art.maker.image.picture.photo.generator.painting";
 const SHA1_CERT = "ADC09FCA89A2CE4D0D139031A2A587FA87EE4155";
 

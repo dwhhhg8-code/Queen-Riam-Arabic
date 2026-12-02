@@ -5,7 +5,7 @@ const { sendButtonMessage } = require('../lib/buttonHelper');
 const { getLang } = require('../lib/lang');
 async function newsCommand(sock, chatId, message) {
     try {
-        const apiKey   = 'dcd720a6f1914e2d9dba9790c188c08c';
+        const apiKey   = process.env.NEWS_API_KEY || '';
         const response = await axios.get(`https://newsapi.org/v2/top-headlines?country=us&apiKey=${apiKey}`);
         const articles = response.data.articles.slice(0, 5);
 

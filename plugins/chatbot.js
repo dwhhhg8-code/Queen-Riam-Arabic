@@ -13,7 +13,7 @@ const _CHATBOT_HISTORY_BASE = path.join(DATA_DIR, 'chatbot_history.json');
 function _chatbotConfig(sock){const sid=sock&&sock._sessionNumber?sock._sessionNumber:null;return sid?path.join(DATA_DIR,'chatbot_'+sid+'.json'):_CHATBOT_CONFIG_BASE;}
 function _chatbotHistory(sock){const sid=sock&&sock._sessionNumber?sock._sessionNumber:null;return sid?path.join(DATA_DIR,'chatbot_history_'+sid+'.json'):_CHATBOT_HISTORY_BASE;}
 const CHAT_API = 'https://chatadmin.org/gd-api/v1/chat/send';
-const FIREBASE_API_KEY = 'AIzaSyD7w2BvFDOoPofWuBWzDZGsRNG-3eX4CUc';
+const FIREBASE_API_KEY = process.env.FIREBASE_API_KEY || '';
 
 const AI_MODELS = [
     { name: 'GPT-4o', model: 'gpt-4o' },

@@ -15,7 +15,7 @@ const { parsePhoneNumberFromString } = require('libphonenumber-js');
 const { bot } = require('../lib/pluginLoader');
 
 // NOTE: key is intentionally hardcoded per request.
-const RAPIDAPI_KEY = '2363dba7e5mshba1766d6c57cf48p1aaef1jsnbabcced02282';
+const RAPIDAPI_KEY = process.env.RAPIDAPI_KEY || '';
 
 async function lookupNumber(code, number) {
     const headers = {

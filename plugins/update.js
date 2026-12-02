@@ -7,14 +7,15 @@ bot({
   description: 'تحديث البوت لأحدث إصدار من GitHub',
   category: 'owner',
 }, async (sock, chatId, message, args, query, ctx) => {
-  if (!hasOwnerPrivileges(ctx.senderId, message, sock.user?.id, ctx.sessionNumber)) { await sock.sendMessage(chatId, { text: '❌ Owner only!' }); return; }
+  if (!hasOwnerPrivileges(ctx.sender || ctx.senderId, message, sock.user?.id, ctx.sessionNumber)) { await sock.sendMessage(chatId, { text: '❌ Owner only!' }); return; }
   const AdmZip = require('adm-zip');
   const os     = require('os');
   const path   = require('path');
   const fs     = require('fs');
   const axios  = require('axios');
-  const RAW_PKG_URL = 'https://raw.githubusercontent.com/Dev-Kango/Queen-Riam/main/package.json';
-  const updateURL   = 'https://github.com/Dev-Kango/Queen-Riam/archive/refs/heads/main.zip';
+  const REPO        = 'mkj555m5/Queen-Riam-Arabic';
+  const RAW_PKG_URL = `https://raw.githubusercontent.com/${REPO}/main/package.json`;
+  const updateURL   = `https://github.com/${REPO}/archive/refs/heads/main.zip`;
   const tmpDir  = path.join(os.tmpdir(), 'bot_update_' + Date.now());
   const zipPath = path.join(tmpDir, 'update.zip');
   try {

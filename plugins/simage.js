@@ -62,7 +62,7 @@ bot({
 }, async (sock, chatId, message, args, query, ctx) => {
   const quoted = message.message?.extendedTextMessage?.contextInfo?.quotedMessage;
   if (quoted?.stickerMessage) {
-    await simageCommand(sock, quoted, chatId);
+    await convertStickerToImage(sock, quoted, chatId);
   } else {
     await sock.sendMessage(chatId, { text: 'من فضلك رد على ملصق بـ ' + ctx.effectivePrefix + 'simage.' });
   }

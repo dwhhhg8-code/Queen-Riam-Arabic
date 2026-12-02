@@ -105,6 +105,24 @@ function rateLimit(bucketName, maxPerMinute) {
     };
 }
 
+/** حد معدل عام على مستوى الخادم (لا يعتمد على الرقم أو IP) — يحمي من إغراق الربط */
+function globalRateLimit(maxPerMinute) {
+    let count = 0;
+    let resetAt = Date.now() + 60000;
+    return (req, res, next) => {
+        const now = Date.now();
+        if (now > resetAt) {
+            count = 0;
+            resetAt = now + 60000;
+        }
+        count += 1;
+        if (count > maxPerMinute) {
+            return fail(res, 429, 'الخادم يستقبل طلبات كثيرة الآن — حاول بعد دقيقة.');
+        }
+        next();
+    };
+}
+
 // تنظيف دوري لعدادات المعدل
 setInterval(() => {
     const now = Date.now();
@@ -163,7 +181,7 @@ app.get('/api/status', (req, res) => {
 /**
  * طلب ربط: إدخال الرقم ← توليد الكود المخصص RIAMBOOT
  */
-app.post('/api/link/request', rateLimit('link', 6), async (req, res) => {
+app.post('/api/link/request', globalRateLimit(30), rateLimit('link', 6), async (req, res) => {
     try {
         const phone = membership.normalizePhone(req.body?.phone);
         if (!membership.isValidPhone(phone)) {
@@ -231,7 +249,7 @@ app.post('/api/link/request', rateLimit('link', 6), async (req, res) => {
 });
 
 /** متابعة حالة الربط (polling من صفحة الربط) */
-app.get('/api/link/status', rateLimit('linkstatus', 120), (req, res) => {
+app.get('/api/link/status', globalRateLimit(600), rateLimit('linkstatus', 120), (req, res) => {
     const phone = membership.normalizePhone(req.query.phone || '');
     if (!membership.isValidPhone(phone)) return fail(res, 400, 'رقم غير صالح');
     const user = membership.getUser(phone);
@@ -246,7 +264,7 @@ app.get('/api/link/status', rateLimit('linkstatus', 120), (req, res) => {
 });
 
 /** إعادة إرسال رمز سري جديد (إثبات الملكية عبر استلامه على واتساب) */
-app.post('/api/link/resend-secret', rateLimit('resend', 4), async (req, res) => {
+app.post('/api/link/resend-secret', globalRateLimit(20), rateLimit('resend', 4), async (req, res) => {
     try {
         const phone = membership.normalizePhone(req.body?.phone);
         if (!membership.isValidPhone(phone)) return fail(res, 400, 'رقم غير صالح');

@@ -91,8 +91,7 @@ function getMessageText(message) {
  * استخراج رقم المرسل
  */
 function getSender(message, sock) {
-    const participant = message.key?.participant ||
-                        message.message?.extendedTextMessage?.contextInfo?.participant;
+    const participant = message.key?.participant;
     const remoteJid = message.key?.remoteJid;
     if (participant) return participant;
     if (remoteJid && !remoteJid.endsWith('@g.us')) return remoteJid;
@@ -236,7 +235,18 @@ async function processMessage(sock, message, sessionNumber) {
 
         // ── تنفيذ الأمر ──────────────────────────────────────────────────────────
         try {
-            const ctx = { sessionNumber, sender, chatId, message, args, query };
+            const ctx = {
+                sessionNumber,
+                sender,
+                senderId: sender,
+                chatId,
+                message,
+                args,
+                query,
+                isGroup: chatId.endsWith('@g.us'),
+                userMessage: body,
+                effectivePrefix: prefix,
+            };
             await handler(sock, chatId, message, args, query, ctx);
         } catch (err) {
             console.error(`[main] خطأ في تنفيذ الأمر "${command}":`, err.message);

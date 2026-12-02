@@ -1,6 +1,6 @@
 {
   "name": "Queen Riam",
-  "version": "1.2.0",
+  "version": "1.3.0-ar",
   "description": "WhatsApp Bot + Web Dashboard (Arabic Edition)",
   "main": "index.js",
   "scripts": {
